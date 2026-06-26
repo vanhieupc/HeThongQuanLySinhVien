@@ -1,0 +1,8 @@
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\rpswa.dswa.cache.json
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\BTTH_05.GeneratedMSBuildEditorConfig.editorconfig
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\BTTH_05.AssemblyInfoInputs.cache
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\BTTH_05.AssemblyInfo.cs
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\BTTH_05.csproj.CoreCompileInputs.cache
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\BTTH_05.MvcApplicationPartsAssemblyInfo.cache
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\BTTH_05.RazorAssemblyInfo.cache
+F:\BTTH_05\BTTH_05\BTTH_05\obj\Debug\net8.0\BTTH_05.RazorAssemblyInfo.cs

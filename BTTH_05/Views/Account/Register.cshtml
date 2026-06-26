@@ -1,0 +1,220 @@
+@* For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860*@
+@{
+    Layout = null; // Tách biệt hoàn toàn với Layout trang Admin để không bị dính thanh Menu
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký tài khoản - DNU</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #f4f6f9; /* Nền sáng toàn trang đồng bộ Light Mode */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+        }
+
+        .register-box {
+            background-color: #ffffff; /* Khung đăng ký màu trắng sạch sẽ */
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ */
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid #e1e4e8;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-dnu {
+            width: 140px;
+            height: auto;
+        }
+
+        .register-title {
+            color: #333333;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Định dạng các ô nhập liệu Input Group phong cách thương hiệu DNU */
+        .custom-input-group {
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            margin-bottom: 1.2rem;
+        }
+
+        .custom-input-group:focus-within {
+            border-color: #ff8533;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 0.2rem rgba(255, 133, 51, 0.15);
+        }
+
+        .input-addon {
+            padding: 12px;
+            min-width: 48px;
+            text-align: center;
+            color: #ff8533; /* Màu cam chủ đạo của Đại học Đại Nam */
+            font-size: 1.1rem;
+            border-right: 1px solid #ced4da;
+        }
+
+        .custom-form-control {
+            background: transparent !important;
+            border: none !important;
+            color: #495057 !important;
+            padding: 12px 14px;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .custom-form-control::placeholder {
+            color: #adb5bd;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+
+        /* Nút Xác nhận đăng ký màu Cam Gradient */
+        .btn-submit-register {
+            background: linear-gradient(135deg, #ff8533 0%, #ff6600 100%);
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: 600;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.15);
+            transition: 0.2s;
+        }
+
+        .btn-submit-register:hover {
+            background: linear-gradient(135deg, #ff944d 0%, #e65c00 100%);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.25);
+        }
+
+        /* Nút Quay lại đăng nhập màu Xám */
+        .btn-back-login {
+            background-color: #6c757d;
+            color: white !important;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: 600;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .btn-back-login:hover {
+            background-color: #5a6268;
+        }
+
+        /* Khối hiển thị thông báo lỗi từ Controller trả về */
+        .alert-danger-custom {
+            color: #dc3545;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 1.5rem;
+            padding: 10px;
+            background-color: #fdf2f2;
+            border-radius: 6px;
+            border: 1px solid #fbd5d5;
+        }
+        .alert-danger-custom ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-box">
+        <div class="logo-section">
+            <img src="~/images/logodainam.png" class="logo-dnu" alt="Logo DNU">
+        </div>
+        <div class="register-title">Đăng ký tài khoản</div>
+
+        <form asp-action="Register" asp-controller="Account" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="custom-input-group">
+                <div class="input-addon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <input type="text" name="username" class="custom-form-control" placeholder="Tên đăng nhập mới..." autocomplete="off" required 
+                       oninvalid="this.setCustomValidity('Vui lòng không được bỏ trống tài khoản!')" 
+                       oninput="this.setCustomValidity('')" />
+            </div>
+
+            <div class="custom-input-group">
+                <div class="input-addon">
+                    <i class="bi bi-lock-fill"></i>
+                </div>
+                <input type="password" name="password" class="custom-form-control" placeholder="Mật khẩu..." required 
+                       oninvalid="this.setCustomValidity('Vui lòng không được bỏ trống mật khẩu!')" 
+                       oninput="this.setCustomValidity('')" />
+            </div>
+
+            <div class="custom-input-group">
+                <div class="input-addon">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </div>
+                <input type="password" name="confirmPassword" class="custom-form-control" placeholder="Xác nhận mật khẩu..." required 
+                       oninvalid="this.setCustomValidity('Vui lòng không được bỏ trống ô xác nhận mật khẩu!')" 
+                       oninput="this.setCustomValidity('')" />
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="btn-submit-register">
+                    <i class="bi bi-person-plus-fill"></i> Xác nhận
+                </button>
+                
+                <a asp-action="Login" asp-controller="Account" class="btn-back-login">
+                    <i class="bi bi-arrow-left-short"></i> Quay lại
+                </a>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert-danger-custom">
+                    <div asp-validation-summary="All"></div>
+                </div>
+            }
+        </form>
+    </div>
+
+</body>
+</html>

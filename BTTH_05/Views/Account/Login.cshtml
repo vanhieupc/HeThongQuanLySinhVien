@@ -1,0 +1,247 @@
+@model BTTH_05.Models.LoginViewModel
+@{
+    Layout = null; // Tách biệt hoàn toàn, không dùng chung menu layout của Admin
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập hệ thống - DNU</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        body {
+            background-color: #f4f6f9; /* Nền sáng toàn trang */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+        }
+
+        .login-box {
+            background-color: #ffffff; /* Khung đăng nhập màu trắng */
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* Đổ bóng nhẹ Light Mode */
+            width: 100%;
+            max-width: 440px;
+            border: 1px solid #e1e4e8;
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-dnu {
+            width: 140px; /* Tăng nhẹ kích thước hiển thị logo thương hiệu */
+            height: auto;
+        }
+
+        .login-title {
+            color: #333333; /* Chữ tối trên nền sáng */
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Định dạng Input Group phong cách nền sáng */
+        .custom-input-group {
+            display: flex;
+            align-items: center;
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            margin-bottom: 0.3rem;
+        }
+
+        .custom-input-group:focus-within {
+            border-color: #ff8533;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 0.2rem rgba(255, 133, 51, 0.15);
+        }
+
+        .input-addon {
+            padding: 12px;
+            min-width: 48px;
+            text-align: center;
+            color: #ff8533; /* Màu cam DNU thương hiệu */
+            font-size: 1.1rem;
+            border-right: 1px solid #ced4da;
+        }
+
+        .custom-form-control {
+            background: transparent !important;
+            border: none !important;
+            color: #495057 !important;
+            padding: 12px 14px;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .custom-form-control::placeholder {
+            color: #adb5bd;
+        }
+
+        .password-toggle {
+            padding: 12px;
+            color: #6c757d;
+            cursor: pointer;
+        }
+        .password-toggle:hover {
+            color: #ff8533;
+        }
+
+        /* Khối căn lề cố định và định dạng màu chữ lỗi đỏ cho từng thuộc tính bắt buộc */
+        .field-error-space {
+            min-height: 22px;
+            margin-bottom: 0.8rem;
+            text-align: left;
+        }
+
+        /* Ép các class báo lỗi mặc định của hệ thống phải có màu đỏ rực rỡ */
+        .field-validation-error, .text-danger, span[data-valmsg-for] {
+            color: #dc3545 !important;
+            font-size: 0.85rem !important;
+            font-weight: 500 !important;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .btn-submit-dnu {
+            background-color: #17a2b8;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: 600;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-submit-dnu:hover {
+            background-color: #138496;
+        }
+
+        /* Style nút Đăng ký màu cam chuẩn DNU, đổ bóng nhẹ */
+        .btn-register-dnu {
+            background: linear-gradient(135deg, #ff8533 0%, #ff6600 100%);
+            color: white !important;
+            border: none;
+            padding: 11px;
+            border-radius: 6px;
+            font-weight: 600;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 102, 0, 0.15);
+        }
+
+        .btn-register-dnu:hover {
+            background: linear-gradient(135deg, #ff944d 0%, #e65c00 100%);
+            box-shadow: 0 4px 12px rgba(255, 102, 0, 0.25);
+        }
+
+        /* Thông báo sai thông tin đăng nhập tổng quan dưới chân form */
+        .alert-danger-custom {
+            color: #d9534f;
+            font-size: 0.95rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .alert-danger-custom ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <div class="logo-section">
+            <img src="~/images/logodainam.png" class="logo-dnu" alt="Logo DNU">
+        </div>
+        <div class="login-title">Đăng nhập tài khoản</div>
+
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="custom-input-group">
+                <div class="input-addon">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <input asp-for="Username" type="text" class="custom-form-control" placeholder="Tài khoản..." autocomplete="off" />
+            </div>
+            <div class="field-error-space">
+                <span asp-validation-for="Username" class="text-danger"></span>
+            </div>
+
+            <div class="custom-input-group">
+                <div class="input-addon">
+                    <i class="bi bi-lock-fill"></i>
+                </div>
+                <input asp-for="Password" type="password" id="txtPassword" class="custom-form-control" placeholder="Mật khẩu..." />
+                <div class="password-toggle" onclick="togglePassword()">
+                    <i class="bi bi-eye-fill" id="eyeIcon"></i>
+                </div>
+            </div>
+            <div class="field-error-space">
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="action-buttons">
+                <button type="submit" class="btn-submit-dnu">
+                    <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+                </button>
+                
+                <a asp-action="Register" asp-controller="Account" class="btn-register-dnu">
+                    <i class="bi bi-user-plus-fill"></i> Đăng ký
+                </a>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert-danger-custom">
+                    <div asp-validation-summary="ModelOnly"></div>
+                </div>
+            }
+        </form>
+    </div>
+
+    <script>
+        function togglePassword() {
+            var p = document.getElementById("txtPassword");
+            var icon = document.getElementById("eyeIcon");
+            if (p.type === "password") {
+                p.type = "text";
+                icon.className = "bi bi-eye-slash-fill";
+            } else {
+                p.type = "password";
+                icon.className = "bi bi-eye-fill";
+            }
+        }
+    </script>
+</body>
+</html>

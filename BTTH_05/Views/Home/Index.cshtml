@@ -1,0 +1,194 @@
+@{
+    ViewData["Title"] = "Trang Chủ - DNU ADMIN";
+}
+
+<style>
+    /* Layout tổng thể */
+    .dashboard-container {
+        padding: 1.5rem;
+    }
+
+    /* Banner chính với ảnh nền Đại Nam */
+    .hero-banner {
+        position: relative;
+        border-radius: 30px;
+        overflow: hidden;
+        margin-bottom: 2.5rem;
+        background: linear-gradient(135deg, rgba(0, 53, 128, 0.85), rgba(255, 133, 51, 0.5)), 
+                    url('/images/bg-dainam.jpg'); 
+        background-size: cover;
+        background-position: center;
+        padding: 80px 50px;
+        color: white;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        border: none;
+    }
+
+    /* Định dạng thẻ Card để Click được */
+    .stat-link {
+        text-decoration: none !important;
+        color: inherit !important;
+        display: block;
+        height: 100%;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .stat-card {
+        border: none;
+        border-radius: 25px;
+        background: #fff;
+        padding: 2rem 1.5rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Hiệu ứng di chuột vào Card */
+    .stat-link:hover .stat-card {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        background: #fff;
+    }
+
+    .stat-link:hover .icon-circle {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    /* Vòng tròn chứa Icon */
+    .icon-circle {
+        width: 75px;
+        height: 75px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 22px;
+        font-size: 2rem;
+        margin-bottom: 1.2rem;
+        transition: all 0.4s ease;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Màu sắc icon theo phong cách DNU */
+    .bg-dnu-blue { background: #003580; color: white; }
+    .bg-dnu-orange { background: #ff8533; color: white; }
+    .bg-dnu-teal { background: #17a2b8; color: white; }
+    .bg-dnu-red { background: #dc3545; color: white; }
+    .bg-dnu-green { background: #28a745; color: white; }
+
+    .stat-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #6c757d;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #2d3436;
+        margin: 0;
+    }
+
+    /* Hiệu ứng bóng mờ phía sau Card */
+    .card-decoration {
+        position: absolute;
+        bottom: -15px;
+        right: -15px;
+        font-size: 5rem;
+        opacity: 0.03;
+        transform: rotate(-15deg);
+        pointer-events: none;
+    }
+</style>
+
+<div class="container-fluid dashboard-container">
+    <div class="hero-banner animate__animated animate__fadeInDown">
+        <div class="row">
+            <div class="col-md-8">
+                <h1 class="display-3 fw-bold mb-3">Hệ Thống Quản Lý Sinh Viên</h1>
+                <p class="fs-4 opacity-90 mb-4">Toàn bộ số liệu đã được cập nhật tự động từ hệ thống.</p>
+                <div class="d-flex gap-3">
+                   
+                       
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        
+        <div class="col-md">
+            <a asp-controller="Student" asp-action="Index" class="stat-link">
+                <div class="stat-card">
+                    <div class="icon-circle bg-dnu-blue">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <p class="stat-title">Sinh viên</p>
+                    <h2 class="stat-value">@ViewBag.TotalStudents</h2>
+                    <i class="bi bi-people-fill card-decoration"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md">
+            <a asp-controller="GiangViens" asp-action="Index" class="stat-link">
+                <div class="stat-card">
+                    <div class="icon-circle bg-dnu-red">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                    <p class="stat-title">Giảng viên</p>
+                    <h2 class="stat-value">@ViewBag.TotalGiangVien</h2>
+                    <i class="bi bi-person-badge-fill card-decoration"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md">
+            <a asp-controller="MonHocs" asp-action="Index" class="stat-link">
+                <div class="stat-card">
+                    <div class="icon-circle bg-dnu-teal">
+                        <i class="bi bi-book-half"></i>
+                    </div>
+                    <p class="stat-title">Môn học</p>
+                    <h2 class="stat-value">@ViewBag.TotalMonHoc</h2>
+                    <i class="bi bi-book-half card-decoration"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md">
+            <a asp-controller="Diems" asp-action="Index" class="stat-link">
+                <div class="stat-card">
+                    <div class="icon-circle bg-dnu-green">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <p class="stat-title">Quản lý Điểm</p>
+                    <h2 class="stat-value">@ViewBag.DiemManagement</h2>
+                    <i class="bi bi-award-fill card-decoration"></i>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md">
+            <a asp-controller="Student" asp-action="SapTotNghiep" class="stat-link">
+                <div class="stat-card">
+                    <div class="icon-circle bg-dnu-orange">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <p class="stat-title">Tốt nghiệp</p>
+                    <h2 class="stat-value">@ViewBag.GraduatingSoon</h2>
+                    <i class="bi bi-mortarboard-fill card-decoration"></i>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
